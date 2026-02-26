@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛒 Tecprime - Mini Sistema de Compras Online
 
-## Getting Started
+Este projeto foi desenvolvido como parte de um desafio técnico com o objetivo de construir um mini sistema de e-commerce utilizando boas práticas de arquitetura, organização em camadas e integração com banco de dados relacional.
 
-First, run the development server:
+---
+
+## 🧠 Decisão Arquitetural
+
+Inicialmente, minha primeira escolha seria desenvolver o projeto utilizando:
+
+- **Java com Spring Boot**
+ou
+- **C# com .NET + Entity Framework**
+
+São tecnologias com as quais possuo maior familiaridade e experiência profissional.
+
+No entanto, optei por utilizar **Next.js 16 com Prisma ORM** por considerar uma decisão arquitetural mais interessante para o contexto do teste.
+
+A escolha foi baseada nos seguintes fatores:
+
+- Arquitetura moderna fullstack com App Router
+- Organização clara entre API e domínio
+- Facilidade de deploy
+- Estrutura simplificada para avaliação técnica
+- Utilização de ORM moderna e tipada
+
+Além disso, subir todo o projeto em um único repositório Node facilita a análise técnica do avaliador, evitando múltiplos serviços separados.
+
+---
+
+## 🚀 Stack Utilizada
+
+- Next.js 16 (App Router)
+- TypeScript
+- Prisma ORM
+- PostgreSQL
+- Zod para validações
+- Arquitetura em camadas (route → service → repository)
+
+---
+
+## 📦 Por que utilizar uma ORM?
+
+A utilização do Prisma trouxe alguns benefícios importantes:
+
+- Tipagem automática baseada no schema
+- Maior segurança em queries
+- Redução de SQL manual
+- Melhor legibilidade e manutenção
+- Facilidade para versionamento de banco com migrations
+- Aumento da produtividade no desenvolvimento
+
+Uma ORM reduz complexidade estrutural e aumenta a previsibilidade da aplicação, especialmente em sistemas com múltiplas entidades e relações.
+
+---
+
+## 🏗️ Arquitetura do Projeto
+
+O projeto foi estruturado seguindo separação de responsabilidades:
+
+- **Route** → Camada de entrada (HTTP)
+- **Service** → Regras de negócio
+- **Repository** → Acesso ao banco de dados
+- **DTOs** → Padronização de dados
+
+Essa organização permite escalabilidade e facilita testes futuros.
+
+---
+
+## ⚠️ Observações
+
+Durante o desenvolvimento enfrentei dois desafios principais:
+
+- Dificuldades na estruturação ideal das pastas no contexto do App Router
+- Problemas familiares que impactaram diretamente o tempo disponível para evoluir o projeto
+
+Apesar disso, a base arquitetural foi estruturada de forma sólida e preparada para evolução futura.
+
+---
+
+## ⚙️ Como rodar o projeto
+
+### 1️⃣ Instalar dependências
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+npm install
